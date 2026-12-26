@@ -1,0 +1,4 @@
+{"networks":[{"name":"trip_planner","front_man":"trip_planner","hocon":"trip_planner.network.json"}],
+"llm_router":{"base_url":"https://api.otari.ai/api/v1","model":"alibaba/qwen3.8-flash"},
+"peer_policy":"ask",
+"actions":{"agentTools":["get_weather","get_plan","set_plan"]}}

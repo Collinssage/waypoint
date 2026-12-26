@@ -1,0 +1,8 @@
+{"metadata":{"description":"Plans short trips with real weather and a budget check."},
+"tools":[
+{"name":"trip_planner","function":{"description":"Plans a trip","parameters":{"type":"object","properties":{"request":{"type":"string"}},"required":["request"]}},
+"instructions":"You plan trips. Ask for destination, dates and budget if missing. Use destination_scout for ideas, get_weather for forecasts and budget_keeper for costs. Read the plan with get_plan and save it with set_plan. Say that prices are estimates and that you cannot book. Never invent a forecast.","tools":["destination_scout","budget_keeper"]},
+{"name":"destination_scout","function":{"description":"Suggests sights, neighborhoods and a daily order","parameters":{"type":"object","properties":{"request":{"type":"string"}},"required":["request"]}},
+"instructions":"Suggest a realistic day-by-day route. Flag anything the traveler should verify.","tools":[]},
+{"name":"budget_keeper","function":{"description":"Estimates trip costs against a budget","parameters":{"type":"object","properties":{"request":{"type":"string"}},"required":["request"]}},
+"instructions":"Itemize estimated costs, total them and compare with the budget. Label all figures estimates.","tools":[]}]}

@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https: http://localhost:* http://127.0.0.1:*; style-src 'unsafe-inline'; script-src 'self'">
+<title>Waypoint trip planner</title><style>
+:root{--bg:#e8f0f2;--ink:#12343b;--card:#fff;--hi:#ffcc33;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0e2328;--ink:#e8f0f2;--card:#17333a}}
+body{margin:0 auto;max-width:42rem;padding:1rem;background:var(--bg);color:var(--ink);font:16px/1.5 "Trebuchet MS",sans-serif}
+h1{font-size:2.2rem;border-bottom:.5rem solid var(--hi)}
+input,textarea,button{font:inherit;box-sizing:border-box;width:100%;padding:.6rem;margin:.25rem 0;background:var(--card);color:var(--ink);border:2px solid var(--ink)}
+button{background:var(--hi);color:#12343b;font-weight:bold}
+pre{white-space:pre-wrap;font-family:inherit;background:var(--card);padding:.8rem}
+#log{font-size:.85rem}</style></head><body>
+<h1>Waypoint</h1><p>Tell the planning crew where you want to go.</p>
+<details><summary>AI model settings</summary>
+<input id="base" aria-label="Router URL" placeholder="Router URL"><input id="model" aria-label="Model" placeholder="Model">
+<input id="key" type="password" aria-label="API key" placeholder="API key (stays in this browser)">
+<input id="peer" aria-label="Partner network URL" placeholder="Partner network URL (optional)">
+<button id="save">Save settings</button><button id="forget">Delete saved key</button></details>
+<textarea id="q" rows="3" aria-label="Trip request">3 days in Kyoto in early January, budget $600</textarea>
+<button id="go">Plan my trip</button>
+<pre id="out" aria-live="polite"></pre>
+<h2>Your itinerary</h2><pre id="plan">No plan yet. Ask for one above.</pre>
+<details><summary>Activity log</summary><pre id="log"></pre></details>
+<p>Weather data by <a href="https://open-meteo.com">Open-Meteo</a>.</p>
+<script src="runtime.js"></script></body></html>
